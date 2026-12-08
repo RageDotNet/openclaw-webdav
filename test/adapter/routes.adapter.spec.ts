@@ -26,7 +26,7 @@ function createMockApi(): { api: PluginApi; getHandler: () => RouteHandler } {
   };
 }
 
-type RouteHandler = (req: MockReq, res: MockRes) => Promise<void>;
+type RouteHandler = (req: MockReq, res: MockRes) => Promise<boolean | void>;
 
 interface MockReq {
   method?: string;
@@ -190,6 +190,16 @@ describe("registerWebDavRoutes", () => {
     const res = createMockRes();
     await getHandler()(req, res);
 
+    expect(res.statusCode).toBe(200);
+  });
+
+  it("returns true from the HTTP route handler after handling a request", async () => {
+    const { api, getHandler } = createMockApi();
+    registerWebDavRoutes(api, DEFAULT_CONFIG, storage, lockManager, testRouteContext());
+
+    const req = createMockReq("OPTIONS", "/webdav/");
+    const res = createMockRes();
+    await expect(getHandler()(req, res)).resolves.toBe(true);
     expect(res.statusCode).toBe(200);
   });
 

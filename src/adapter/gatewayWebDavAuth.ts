@@ -2,10 +2,17 @@
  * WebDAV HTTP authentication: Basic (password = gateway token or gateway password) or Bearer.
  * Username in Basic auth is ignored. Uses OpenClaw's resolveGatewayAuth from gateway-runtime when available.
  */
-import type { GatewayAuthConfig } from "openclaw/plugin-sdk/config-types";
 import { createHash, timingSafeEqual } from "node:crypto";
 import type { HandlerResult } from "../types.js";
 import type { OpenClawRequest } from "./http.js";
+
+/** Structural auth config accepted by `resolveGatewayAuth` (public `config-types` export was removed). */
+type GatewayAuthConfigLike = {
+  mode?: string;
+  token?: string;
+  password?: string;
+  [key: string]: unknown;
+};
 
 const BASIC_REALM = "OpenClaw WebDAV";
 
@@ -127,7 +134,7 @@ export async function loadWebDavAuthExpectation(openClawConfig: unknown): Promis
     const { resolveGatewayAuth } = await import("openclaw/plugin-sdk/gateway-runtime");
     const authConfig = extractGatewayAuthConfig(openClawConfig);
     const resolved = resolveGatewayAuth({
-      authConfig: authConfig as GatewayAuthConfig | null,
+      authConfig: (authConfig as GatewayAuthConfigLike | null) as never,
       env: process.env,
     });
     return mapResolvedToExpectation(resolved);

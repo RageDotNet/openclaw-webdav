@@ -5,6 +5,26 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.0] - 2026-12-07
+
+### Changed
+
+- **OpenClaw host target:** build, peer, and install metadata now require **OpenClaw >= 2026.12.3** (was pinned around 2026.5.7; built/tested against 2026.12.4).
+- **Plugin entry:** use `definePluginEntry` from `openclaw/plugin-sdk/plugin-entry` instead of a hand-rolled default export.
+- **Runtime config:** read the gateway snapshot via `api.runtime.config.current()` instead of deprecated `loadConfig()`.
+- **HTTP routes:** handlers return `true` after handling, matching the current Gateway route contract.
+- **Manifest:** remove unsupported top-level fields (`extensions`, `author`, `license`, `main`); add `categories`, `uiHints`, and `httpMountPath` to `configSchema`.
+- **Package metadata:** declare `openclaw.runtimeExtensions`, `openclaw.install` (`npmSpec` + `minHostVersion`), and refresh `compat`/`build` versions.
+- **Engines:** align Node requirement with current OpenClaw (`>=24.16.0 <25 || >=26.1.0`).
+
+### Removed
+
+- Root `pnpm.overrides` pin for `@mistralai/mistralai@2.2.1` (no longer needed with OpenClaw 2026.12.4).
+
+### Fixed
+
+- ClawHub / plugin validation `manifest-unknown-fields` findings that blocked modern OpenClaw installs (#2).
+
 ## [0.2.1] - 2026-05-11
 
 ### Fixed
@@ -144,6 +164,7 @@ _No code changes — release-only to retry npm publish after Trusted Publishing 
 - Lock state is in-memory and lost on server restart.
 - Shared lock semantics are accepted but not fully distinguished from exclusive locks.
 
+[0.3.0]: https://github.com/RageDotNet/openclaw-webdav/releases/tag/v0.3.0
 [0.2.1]: https://github.com/RageDotNet/openclaw-webdav/releases/tag/v0.2.1
 [0.2.0]: https://github.com/RageDotNet/openclaw-webdav/releases/tag/v0.2.0
 [0.1.9]: https://github.com/RageDotNet/openclaw-webdav/releases/tag/v0.1.9
