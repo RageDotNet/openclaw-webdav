@@ -38,8 +38,8 @@ Makes collaboration possible and pleasant for OpenClaw's deployed in NemoClaw, V
 
 ## Requirements
 
-- Node.js ≥ 22 (an openclaw prereq)
-- OpenClaw (any recent version)
+- Node.js ≥ 24.16 (OpenClaw host requirement; Node 26.1+ also supported)
+- OpenClaw ≥ 2026.12.3
 - `pnpm` (for development)
 - tailscale, or other https transport for your claw
 
@@ -95,6 +95,7 @@ Configure the plugin in OpenClaw settings → Plugins → WebDAV → Settings:
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
 | `rootPath` | string | workspace dir | Root directory exposed via WebDAV |
+| `httpMountPath` | string | `/webdav` | Gateway HTTP path prefix for this plugin |
 | `readOnly` | boolean | `false` | Block all write operations (405) |
 | `maxUploadSizeMb` | number | `100` | Maximum upload size in MB |
 | `rateLimitPerIp.enabled` | boolean | `true` | Enable per-IP rate limiting |

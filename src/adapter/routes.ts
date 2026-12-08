@@ -36,10 +36,10 @@ export interface WebDavRouteContext {
 export interface PluginApi {
   registerHttpRoute(opts: {
     path: string;
-    auth: string;
-    match?: string;
+    auth: "gateway" | "plugin";
+    match?: "exact" | "prefix";
     replaceExisting?: boolean;
-    handler: (req: unknown, res: unknown) => Promise<void>;
+    handler: (req: unknown, res: unknown) => Promise<boolean | void> | boolean | void;
   }): void;
   logger: {
     error(message: string, ...args: unknown[]): void;
@@ -105,7 +105,7 @@ export function registerWebDavRoutes(
     auth: "plugin",
     match: "prefix",
     replaceExisting: true,
-    handler: async (req: unknown, res: unknown): Promise<void> => {
+    handler: async (req: unknown, res: unknown): Promise<boolean> => {
       const typedReq = req as OpenClawRequest;
       const typedRes = res as OpenClawResponse;
 
@@ -123,14 +123,14 @@ export function registerWebDavRoutes(
           if (expectation.kind === "misconfigured") {
             result = webDavAuthMisconfigured(expectation.detail);
             await sendHandlerResult(typedRes, result);
-            return;
+            return true;
           }
           if (expectation.kind === "secret") {
             const cred = extractClientGatewayCredential(getAuthorizationHeader(typedReq));
             if (!cred || !safeEqualSecret(cred, expectation.value)) {
               result = WEBDAV_UNAUTHORIZED;
               await sendHandlerResult(typedRes, result);
-              return;
+              return true;
             }
           }
         }
@@ -157,7 +157,7 @@ export function registerWebDavRoutes(
               body: "Too Many Requests",
             };
             await sendHandlerResult(typedRes, result);
-            return;
+            return true;
           }
         }
 
@@ -188,6 +188,7 @@ export function registerWebDavRoutes(
       }
 
       await sendHandlerResult(typedRes, result);
+      return true;
     },
   });
 }

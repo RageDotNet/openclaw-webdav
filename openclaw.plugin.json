@@ -1,22 +1,47 @@
 {
   "id": "openclaw-webdav",
+  "name": "WebDAV",
+  "version": "0.3.0",
+  "description": "Mount your OpenClaw workspace as a WebDAV drive. Compatible with Cyberduck, macOS Finder, Windows Explorer, davfs2, and any RFC 4918 WebDAV client.",
+  "categories": ["documents-files"],
   "activation": {
     "onStartup": true
   },
-  "name": "WebDAV",
-  "version": "0.2.1",
-  "description": "Mount your OpenClaw workspace as a WebDAV drive. Compatible with Cyberduck, macOS Finder, Windows Explorer, davfs2, and any RFC 4918 WebDAV client.",
-  "author": "RageDotNet",
-  "license": "MIT",
-  "main": "dist/index.js",
-  "extensions": ["httpRoute"],
+  "uiHints": {
+    "rootPath": {
+      "label": "Root path",
+      "placeholder": "Defaults to workspace directory"
+    },
+    "httpMountPath": {
+      "label": "HTTP mount path",
+      "placeholder": "/webdav"
+    },
+    "readOnly": {
+      "label": "Read-only mode"
+    },
+    "logging": {
+      "label": "Request logging"
+    },
+    "maxUploadSizeMb": {
+      "label": "Max upload size (MB)"
+    },
+    "rateLimitPerIp": {
+      "label": "Per-IP rate limit"
+    }
+  },
   "configSchema": {
     "type": "object",
+    "additionalProperties": false,
     "properties": {
       "rootPath": {
         "type": "string",
         "description": "Root directory to expose via WebDAV. Defaults to workspaceDir.",
         "default": ""
+      },
+      "httpMountPath": {
+        "type": "string",
+        "description": "HTTP path prefix on the gateway (e.g. /webdav). Change if another plugin already owns /webdav.",
+        "default": "/webdav"
       },
       "readOnly": {
         "type": "boolean",
@@ -37,6 +62,7 @@
       "rateLimitPerIp": {
         "type": "object",
         "description": "Per-IP rate limiting configuration.",
+        "additionalProperties": false,
         "properties": {
           "enabled": {
             "type": "boolean",
@@ -61,7 +87,6 @@
           "windowSeconds": 10
         }
       }
-    },
-    "additionalProperties": false
+    }
   }
 }
